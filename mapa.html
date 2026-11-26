@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de Maturidade da Clínica · Michele Lettmann</title>
+<meta name="description" content="12 perguntas, cerca de 3 minutos. Veja onde a operação da sua clínica já está sólida e onde ainda depende de improviso.">
+<meta property="og:title" content="Mapa de Maturidade da Clínica">
+<meta property="og:description" content="12 perguntas, cerca de 3 minutos. Veja onde a operação da sua clínica já está sólida e onde ainda depende de improviso.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://michelelettmann.com.br/mapa">
+<meta property="og:site_name" content="Michele Lettmann">
+<meta property="og:image" content="https://michelelettmann.com.br/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://michelelettmann.com.br/mapa">
+<!-- Mapa de Maturidade da Clínica. Texto aprovado pela Michele em 20/11/2026 (entregas/2026-11-17-mapa-maturidade-clinica/03-copy.md). As respostas ficam no navegador. Medição anônima pelo Umami (sem cookies): início, perfil (função e equipe, nunca a cidade), conclusão com faixa e padrão, clique no WhatsApp. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--areia:#E6E2DD;--areia2:#F3F1EE;--oliva:#626D3E;--verde:#C4D0A0;--caqui:#8E8B72;--grafite:#2A2B2F;--branco:#fff;
+    --serif:'Crimson Pro',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--areia);color:var(--grafite);font:400 17px/1.5 var(--sans);min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 20px 40px;min-height:100vh;display:flex;flex-direction:column}
+  .topo{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--grafite);padding-bottom:14px;border-bottom:1px solid rgba(42,43,47,.25)}
+  .tela{display:none;flex:1;flex-direction:column;padding-top:28px}
+  .tela.ativa{display:flex}
+  .rotulo{font:700 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oliva)}
+  h1{font:300 44px/1.02 var(--serif);letter-spacing:-.01em;margin:14px 0 16px}
+  h1 em{font-style:italic;color:var(--oliva)}
+  h2{font:400 30px/1.15 var(--serif);margin:12px 0 22px}
+  .sub{font-size:17px;margin-bottom:10px}
+  .nota-pe{font-size:14px;color:#55524a;margin-top:6px}
+  .btn{display:block;width:100%;border:0;border-radius:2px;background:var(--grafite);color:var(--branco);font:500 17px/1.2 var(--sans);padding:18px 20px;text-align:center;text-decoration:none;cursor:pointer;margin-top:auto}
+  .btn.oliva{background:var(--oliva)}
+  .resp{display:block;width:100%;text-align:left;background:var(--branco);border:1px solid rgba(42,43,47,.18);border-radius:2px;padding:16px 18px;margin-bottom:10px;font:400 17px/1.3 var(--sans);color:var(--grafite);cursor:pointer}
+  .resp:active,.resp:hover{border-color:var(--oliva);background:var(--areia2)}
+  .barra{height:3px;background:rgba(42,43,47,.12);margin-top:10px}
+  .barra i{display:block;height:3px;background:var(--oliva);transition:width .3s}
+  .prog{display:flex;justify-content:space-between;align-items:center;font:500 13px/1 var(--sans);color:#55524a}
+  /* mapa */
+  .mapa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0 18px}
+  .mapa.mini{grid-template-columns:repeat(6,1fr);gap:4px;margin:0}
+  .reg{min-height:74px;padding:9px 9px 8px;border:1px dashed rgba(42,43,47,.35);display:flex;flex-direction:column;justify-content:space-between;font:500 12px/1.2 var(--sans);color:rgba(42,43,47,.45);transition:all .5s}
+  .mapa.mini .reg{min-height:10px;padding:0;height:10px}
+  .reg b{font:700 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+  .reg.fragil{border:1.5px solid var(--grafite);color:var(--grafite);background:repeating-linear-gradient(135deg,rgba(42,43,47,.13) 0 2px,transparent 2px 7px)}
+  .reg.evolucao{border:1px solid var(--oliva);background:#D3D6C3;color:var(--grafite)}
+  .reg.madura{border:1px solid var(--oliva);background:var(--oliva);color:var(--branco)}
+  /* movimento (camada 1, aprovada em 20/11) */
+  .tela.ativa{animation:entra .45s ease both}
+  @keyframes entra{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+  .reg.nova{animation:tinta 1.2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes tinta{from{clip-path:circle(0% at 0% 100%);opacity:.4}to{clip-path:circle(150% at 0% 100%);opacity:1}}
+  #mapa-inicio .reg{animation:respira 3.2s ease-in-out infinite}
+  @keyframes respira{0%,100%{border-color:rgba(42,43,47,.25)}50%{border-color:var(--oliva);color:var(--oliva)}}
+  .resp{transition:background .2s,border-color .2s,color .2s}
+  .resp.escolhida{background:var(--oliva);border-color:var(--oliva);color:var(--branco)}
+  .marcador{transition:left 1.6s cubic-bezier(.2,.7,.2,1)}
+  .regua div{transition:background .6s ease 1.4s}
+  .retrato{position:relative;overflow:hidden;margin:4px 0 14px;aspect-ratio:4/3;background:var(--grafite)}
+  .retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transform:scale(1.08);transition:transform 7s ease-out}
+  .retrato.vivo img{transform:scale(1)}
+  .retrato figcaption{position:absolute;left:0;bottom:0;right:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(42,43,47,.78));color:var(--branco);font:500 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+  .cartao{background:var(--branco);padding:20px 20px 18px;border-left:3px solid var(--oliva);margin-bottom:22px}
+  .cartao .rotulo{margin-bottom:8px}
+  .cartao p{font:400 21px/1.35 var(--serif)}
+  .escuro{background:var(--grafite);color:var(--areia);margin:0 -20px;padding:28px 20px}
+  .escuro .rotulo{color:var(--verde)}
+  .nota{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+  .nota strong{font:300 92px/.9 var(--serif);color:var(--branco)}
+  .nota span{font:400 20px/1 var(--serif);color:var(--areia)}
+  .faixa{font:600 34px/1.1 var(--serif);margin-bottom:14px}
+  .faixa.fragil{color:var(--branco)} .faixa.evolucao{color:var(--verde)} .faixa.madura{color:var(--verde)}
+  .regua{display:grid;grid-template-columns:50fr 30fr 20fr;gap:3px;margin:6px 0 4px;position:relative}
+  .regua div{height:8px;background:rgba(230,226,221,.25)}
+  .regua div.on{background:var(--areia)}
+  .regua-leg{display:grid;grid-template-columns:50fr 30fr 20fr;gap:3px;font:500 11px/1.2 var(--sans);letter-spacing:.06em;color:rgba(230,226,221,.75);margin-bottom:16px}
+  .marcador{position:absolute;top:-6px;width:2px;height:20px;background:var(--verde)}
+  .escuro p.leit{font:400 19px/1.4 var(--serif);color:var(--areia)}
+  .destaques{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 22px}
+  .destaques div{background:var(--branco);padding:14px}
+  .destaques small{display:block;font:700 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oliva);margin-bottom:6px}
+  .destaques span{font:400 19px/1.2 var(--serif)}
+  .estrategia{border-top:3px solid var(--grafite);padding-top:16px;margin:4px 0 26px}
+  .estrategia h3{font:400 28px/1.15 var(--serif);margin:8px 0 14px}
+  .estrategia dl{display:grid;gap:14px}
+  .estrategia dt{font:700 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oliva);margin-bottom:4px}
+  .estrategia dd{font:400 18px/1.4 var(--serif)}
+  .estrategia dd.perg{font-style:italic;font-size:21px;border-left:3px solid var(--oliva);padding-left:12px}
+  .convite h3{font:400 26px/1.2 var(--serif);margin:6px 0 10px}
+  .aviso{font-size:12.5px;line-height:1.5;color:#55524a;margin-top:22px;border-top:1px solid rgba(42,43,47,.2);padding-top:12px}
+  .q-ctx{font:500 15px/1.3 var(--sans);margin:18px 0 8px}
+  .opcoes{display:flex;flex-wrap:wrap;gap:8px}
+  .opcoes .resp{width:auto;margin:0;padding:12px 14px;font-size:15px}
+  .campo{width:100%;border:1px solid rgba(42,43,47,.25);border-radius:2px;background:var(--branco);padding:14px 16px;font:400 17px/1.2 var(--sans);color:var(--grafite)}
+  .campo:focus{outline:2px solid var(--oliva);outline-offset:1px}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e2465857-726a-4acb-ab06-c5942bc3a099" data-domains="michelelettmann.com.br,www.michelelettmann.com.br"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a href="/" style="color:inherit;text-decoration:none">Michele Lettmann · Gestão Inteligente</a><a href="/" style="color:inherit;text-decoration:none;letter-spacing:.1em">Site</a></div>
+
+  <!-- abertura -->
+  <section class="tela ativa" id="t-inicio">
+    <div class="rotulo">Mapa de Maturidade da Clínica</div>
+    <h1>Onde a sua clínica já é <em>madura</em>, e onde ainda é frágil?</h1>
+    <p class="sub">12 perguntas, cerca de 3 minutos. Veja onde a operação da sua clínica já está sólida e onde ainda depende de improviso.</p>
+    <p class="nota-pe">Responda pelo que acontece hoje, não pelo que deveria acontecer.</p>
+    <div class="mapa" id="mapa-inicio" style="margin-top:22px"></div>
+    <button class="btn" onclick="comecar()">Começar o mapa</button>
+  </section>
+
+  <!-- pergunta -->
+  <section class="tela" id="t-pergunta">
+    <div class="prog"><span id="p-cont">Pergunta 1 de 12</span><span id="p-dim"></span></div>
+    <div class="barra"><i id="p-barra" style="width:0"></i></div>
+    <div class="mapa mini" id="mapa-mini" style="margin-top:12px"></div>
+    <h2 id="p-texto"></h2>
+    <div id="p-resps"></div>
+  </section>
+
+  <!-- ponto do mapa -->
+  <section class="tela" id="t-ponto">
+    <div class="rotulo" id="pt-rotulo">Ponto do mapa · 1 de 3</div>
+    <h2 id="pt-titulo"></h2>
+    <div class="mapa" id="mapa-ponto"></div>
+    <div class="cartao"><div class="rotulo" id="pt-leit-rot"></div><p id="pt-leit"></p></div>
+    <button class="btn" onclick="continuar()">Continuar</button>
+  </section>
+
+  <!-- sobre a clínica (qualificação opcional, no início, 20/11; não entra na nota) -->
+  <section class="tela" id="t-contexto">
+    <div class="rotulo">Antes de começar</div>
+    <h2>Sobre a sua clínica</h2>
+    <p class="sub">Três respostas rápidas para contextualizar o mapa. Elas não entram na nota e, se você pedir a leitura comentada, vão junto na mensagem.</p>
+    <p class="q-ctx">Você é:</p>
+    <div class="opcoes" data-grupo="funcao"><button class="resp" data-v="médico dono ou sócio da clínica">Médico dono ou sócio</button><button class="resp" data-v="gestor ou administrador da clínica">Gestor ou administrador</button><button class="resp" data-v="">Outra função</button></div>
+    <p class="q-ctx">Quantas pessoas trabalham na clínica, contando médicos e equipe?</p>
+    <div class="opcoes" data-grupo="equipe"><button class="resp" data-v="1 a 3">1 a 3</button><button class="resp" data-v="4 a 8">4 a 8</button><button class="resp" data-v="9 ou mais">9 ou mais</button></div>
+    <p class="q-ctx">Em que cidade fica a clínica?</p>
+    <input class="campo" id="c-cidade" type="text" maxlength="60" autocomplete="address-level2" placeholder="Cidade">
+    <p class="nota-pe" style="margin-bottom:22px">Respostas opcionais.</p>
+    <button class="btn" onclick="iniciaPerguntas()">Começar as perguntas</button>
+  </section>
+
+  <!-- resultado -->
+  <section class="tela" id="t-final">
+    <div class="rotulo">Ponto do mapa · 3 de 3</div>
+    <h2>O mapa da sua clínica está completo.</h2>
+    <div class="cartao"><div class="rotulo" id="f-leit-rot"></div><p id="f-leit"></p></div>
+    <div class="escuro">
+      <div class="rotulo">Nota da sua clínica</div>
+      <div class="nota"><strong id="f-nota">0</strong><span>de 100</span></div>
+      <div class="faixa" id="f-faixa"></div>
+      <div class="regua" id="f-regua"><div></div><div></div><div></div><i class="marcador" id="f-marc"></i></div>
+      <div class="regua-leg"><span>Frágil</span><span>Em evolução</span><span>Madura</span></div>
+      <p class="leit" id="f-faixa-leit"></p>
+    </div>
+    <div class="rotulo" style="margin-top:26px">As seis regiões</div>
+    <div class="mapa" id="mapa-final" style="margin-top:10px"></div>
+    <div class="destaques"><div><small>Mais forte</small><span id="f-forte"></span></div><div><small>Mais frágil</small><span id="f-fragil"></span></div></div>
+    <div class="estrategia">
+      <div class="rotulo">Leitura estratégica</div>
+      <h3 id="e-nome"></h3>
+      <dl>
+        <div><dt>O que o mapa revela</dt><dd id="e-revela"></dd></div>
+        <div><dt>O efeito no negócio</dt><dd id="e-efeito"></dd></div>
+        <div><dt>A pergunta que fica</dt><dd class="perg" id="e-pergunta"></dd></div>
+        <div><dt>O risco da próxima decisão</dt><dd id="e-risco"></dd></div>
+      </dl>
+    </div>
+    <div class="convite">
+      <div class="rotulo">Leitura comentada</div>
+      <h3>Quer entender o que este resultado significa para a sua clínica?</h3>
+      <figure class="retrato" id="f-retrato"><img src="/mapa-michele.jpg" width="720" height="900" loading="lazy" alt="Michele Lettmann"><figcaption>Michele Lettmann · Gestão Inteligente para Clínicas</figcaption></figure>
+      <p class="sub">Pelo botão abaixo, o resultado chega ao WhatsApp da Michele. Ela responde pessoalmente, por mensagem, em até 24 horas úteis, com a leitura do mapa da sua clínica. Sem compromisso.</p>
+      <a class="btn oliva" id="f-wa" href="#" target="_blank" rel="noopener" style="margin-top:14px">Quero a leitura comentada do meu resultado</a>
+    </div>
+    <p class="aviso">O Mapa de Maturidade da Clínica é uma autoavaliação indicativa, sem validação científica, e não substitui um diagnóstico. As respostas ficam apenas no seu aparelho. O site registra só números anônimos de uso, como quantas pessoas concluem o Mapa, sem identificar quem respondeu.</p>
+  </section>
+</div>
+
+<script>
+const DIMS = ["Crescimento","Comercial","Experiência","Pessoas e processos","Gestão","Dados e inteligência"];
+const PERGUNTAS = [
+ "A clínica sabe de onde vêm os novos pacientes (indicação, internet, retorno de pacientes antigos) e acompanha essa origem ao longo dos meses.",
+ "Decisões de crescimento (novo serviço, mais horários, novo médico) partem de números da própria clínica.",
+ "Ao final da consulta, o paciente recebe o plano de tratamento com investimento, condições e próximos passos, para decidir ali se quiser.",
+ "A clínica sabe quantos contatos viraram consulta marcada e quantas consultas marcadas de fato aconteceram.",
+ "Mensagens, telefone e recepção seguem um padrão de atendimento combinado com toda a equipe.",
+ "A clínica pergunta aos pacientes como foi a experiência e usa as respostas para mudar alguma coisa.",
+ "Cada pessoa da equipe sabe por quais resultados responde, além das tarefas do dia.",
+ "Quando alguém falta ou sai da equipe, a rotina continua, porque os processos estão registrados e outra pessoa sabe executá-los.",
+ "Existe uma reunião de gestão com data fixa, em que os números são analisados e as decisões ficam registradas.",
+ "A equipe resolve as situações do dia a dia (encaixes, reclamações, retornos, condições de pagamento) com critérios definidos, sem que tudo precise passar pelo médico.",
+ "Os números da clínica (faturamento, consultas realizadas, faltas, orçamentos fechados) ficam reunidos em um só lugar, sem que alguém precise montar uma planilha na hora.",
+ "A clínica usa tecnologia (sistema de gestão, automações ou inteligência artificial) para tirar tarefas repetitivas da equipe, e alguém acompanha o que essa tecnologia faz."
+];
+const RESPOSTAS = ["Não","Às vezes","Quase sempre","Sempre, e alguém acompanha"];
+const LEITURAS = {
+ "Crescimento":{fragil:"Sem saber de onde vêm os pacientes, a clínica não sabe o que sustenta a receita. Cada real em captação vira aposta, e uma mudança no mercado só aparece quando o faturamento já caiu.",evolucao:"A clínica tem pistas sobre a origem dos pacientes, mas ainda não decide com elas. O salto de maturidade é saber quais origens trazem os pacientes que deixam mais margem.",madura:"Crescer com base nos próprios números protege a clínica de decisões por impulso. A questão estratégica passa a ser se a operação aguenta o ritmo que o crescimento pede."},
+ "Comercial":{fragil:"A clínica não enxerga em que ponto o paciente desiste. Parte da receita que ele já sinalizou querer se perde, muitas vezes ainda na consulta, e não aparece em relatório algum.",evolucao:"Parte do caminho até o tratamento já é acompanhada, mas o momento da decisão ainda depende de como cada consulta transcorre. É ali que a margem se ganha ou se perde.",madura:"A clínica sabe quem decide e quando. Com isso, cada investimento para atrair pacientes pode ser medido pelo que vira tratamento, e o volume de contatos deixa de ser a régua."},
+ "Experiência":{fragil:"O paciente encontra uma clínica diferente a cada contato. Isso enfraquece a percepção de valor que sustenta o preço, e ele passa a comparar a clínica com as outras pelo valor da consulta.",evolucao:"Existe um padrão, mas ele depende de quem está no turno. Enquanto for assim, a reputação da clínica oscila junto com a escala da equipe.",madura:"A experiência é gerenciada pela clínica, sem depender do talento de cada um. É ela que permite cobrar pelo valor entregue e manter o paciente sem recorrer a desconto."},
+ "Pessoas e processos":{fragil:"O conhecimento da operação mora na cabeça de poucas pessoas, a começar pelo médico. Cada saída da equipe custa receita, e crescer exige multiplicar o esforço dele.",evolucao:"Parte da equipe já responde por resultados. Enquanto isso não vale para todos, o médico continua sendo a última instância de quase tudo.",madura:"Responsabilidades claras e processos registrados fazem da equipe um ativo da clínica. É o que permite crescer, ou se ausentar, sem que o padrão caia."},
+ "Gestão":{fragil:"As decisões acontecem no corredor, uma a uma, e quase todas passam pelo médico. O tempo mais caro da clínica vai para escolhas pequenas, e as grandes ficam para depois.",evolucao:"A gestão acontece, mas sem ritmo. Decisões tomadas sem data e sem número costumam ser refeitas a cada crise.",madura:"Com rotina de decisão e critérios para a equipe, o médico sai das pequenas escolhas e cuida das que mudam o rumo da clínica."},
+ "Dados e inteligência":{fragil:"Os números chegam tarde e incompletos para a decisão. A clínica fatura, mas não sabe com segurança quais serviços e horários sustentam a margem.",evolucao:"Os dados existem, mas espalhados. Enquanto não estiverem reunidos, a tecnologia acelera tarefas e deixa as decisões como estão.",madura:"Números reunidos e tecnologia acompanhada colocam a clínica em condição de usar inteligência artificial com segurança: a ferramenta sugere, as pessoas decidem."}
+};
+// leitura estratégica (20/11): padrão escolhido pela região mais frágil; regra em ../01-estrategia-leituras.md
+const PADROES = {
+ 1:{nome:"A clínica cresce no esforço do médico",revela:"A clínica sabe atrair e vender, mas a operação ainda passa pelo médico. Cada paciente a mais consome agenda, memória e decisões dele.",efeito:"O teto do faturamento é a energia do médico. Uma clínica que depende da presença dele vale pouco como ativo. Trazer um sócio, abrir uma unidade ou se afastar por um mês fica difícil.",pergunta:"O que precisa existir para que a próxima fase de crescimento não exija mais horas suas?",risco:"Acelerar a captação agora aumenta, na mesma medida, o faturamento e o desgaste."},
+ 2:{nome:"A clínica atrai, mas a decisão se perde",revela:"Os pacientes chegam, mas parte deles sai sem decidir. A perda costuma acontecer na própria consulta, quando o paciente vai embora sem tudo o que precisa para dizer sim.",efeito:"A clínica paga o custo de cada paciente que chega, e só parte deles vira receita. A margem real fica escondida, porque o que se perde não aparece em relatório.",pergunta:"Quanto do que a clínica já atrai está deixando de virar tratamento?",risco:"Investir em mais visibilidade multiplica a perda junto com o alcance. Insistir com o paciente dias depois recupera pouco do que não se resolveu na consulta."},
+ 3:{nome:"A clínica decide no escuro",revela:"A operação funciona, mas as decisões se apoiam em percepção. Ninguém sabe com segurança quais serviços, horários ou profissionais sustentam a margem.",efeito:"A clínica pode estar bancando serviços que parecem prósperos porque vivem cheios e subestimando os que de fato pagam a conta.",pergunta:"Se precisasse cortar um serviço amanhã, você saberia qual?",risco:"Expandir pelo que parece funcionar, ou contratar tecnologia antes de organizar os números. As duas coisas automatizam a confusão."},
+ 4:{nome:"O crescimento depende do acaso",revela:"A clínica tem áreas que funcionam bem, mas desconhece a origem dos pacientes e decide o crescimento sem essa informação. A demanda chega por indicação e por inércia.",efeito:"Estrutura sem demanda previsível vira custo fixo ocioso. E, sem conhecer a origem dos pacientes, a clínica só percebe uma mudança no mercado quando ela já chegou ao caixa.",pergunta:"Se a sua principal fonte de pacientes secasse amanhã, quanto tempo você levaria para perceber?",risco:"Contratar marketing para trazer mais pacientes sem saber quais deixam mais margem. O volume cresce, e o resultado pode ficar onde está."},
+ 5:{nome:"A clínica entrega mais valor do que o paciente percebe",revela:"A qualidade médica existe, mas a experiência varia conforme quem atende. O que o paciente vive entre um contato e outro fica abaixo do padrão da consulta.",efeito:"O preço de uma clínica premium se apoia na percepção de valor. Quando a experiência oscila, o paciente compara por preço, volta menos e indica menos, e a clínica precisa comprar demanda nova o tempo todo.",pergunta:"O que o seu paciente conta sobre a clínica quando você não está na sala?",risco:"Compensar com desconto ou com mais captação. Os dois corroem a margem e deixam intocado o que faz o paciente ficar."},
+ 6:{nome:"A qualidade depende de pessoas-chave",revela:"A clínica entrega bem porque certas pessoas seguram o padrão, a começar pelo médico. Falta o sistema que mantém a qualidade quando elas não estão.",efeito:"Cada saída da equipe custa receita e retrabalho. E a clínica não consegue crescer sem diluir o padrão que levou anos para construir.",pergunta:"Se a sua pessoa de maior confiança saísse no mês que vem, o que pararia primeiro?",risco:"Resolver contratando mais gente boa. Sem sistema, cada pessoa nova depende de alguém para ensinar e cobrar, e esse alguém costuma ser o médico."},
+ 7:{nome:"Mapa equilibrado",revela:"As seis regiões estão no mesmo patamar. A clínica não tem um gargalo isolado: a maturidade dela sobe ou desce por inteiro.",efeito:"Melhorar uma área sozinha rende pouco, porque as outras não acompanham. O ganho está na ordem certa entre elas.",pergunta:"Que decisão, tomada agora, destravaria as outras cinco regiões?",risco:"Atacar tudo ao mesmo tempo, com várias frentes abertas e nenhuma concluída."}
+};
+// índices: 0 Crescimento, 1 Comercial, 2 Experiência, 3 Pessoas e processos, 4 Gestão, 5 Dados e inteligência
+function padraoDe(forte, fraca){
+  if (somaDim(forte) - somaDim(fraca) <= 1) return 7;
+  if (fraca === 0) return 4;
+  if (fraca === 1) return 2;
+  if (fraca === 2) return 5;
+  if (fraca === 5) return 3;
+  return (forte === 0 || forte === 1) ? 1 : 6;
+}
+const FAIXAS = {
+ fragil:{nome:"Frágil",leit:"A clínica funciona porque o médico e poucas pessoas seguram quase tudo. Nesse desenho, o faturamento tem teto na agenda e na energia dele, e a clínica vale pouco sem a presença dele. Crescer, aqui, costuma significar mais horas do médico."},
+ evolucao:{nome:"Em evolução",leit:"A estrutura existe, mas as áreas ainda não conversam entre si. O ganho está em conectá-las e tirar do médico as decisões que a equipe poderia tomar com critério. É a fase em que a clínica começa a ter valor próprio."},
+ madura:{nome:"Madura",leit:"A operação tem responsáveis, rotina e números, e o médico decide com informação. A clínica tem valor próprio, independente da presença dele em cada detalhe. O desafio passa a ser preservar esse padrão enquanto ela cresce."}
+};
+const NOME_ESTADO = {fragil:"Frágil",evolucao:"Em evolução",madura:"Madura"};
+const WHATS = "5547999997034";
+
+let i = 0; const pts = [];
+const $ = id => document.getElementById(id);
+const tela = id => { document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa')); $(id).classList.add('ativa'); window.scrollTo(0,0); };
+const notaDe = (p, max) => Math.round(p / max * 100);
+const estado = n => n <= 50 ? 'fragil' : n <= 80 ? 'evolucao' : 'madura';
+const somaDim = d => (pts[d*2] ?? 0) + (pts[d*2+1] ?? 0);
+const estDim = d => estado(notaDe(somaDim(d), 6));
+const revelada = d => pts.length >= d*2+2;
+
+function desenhaMapa(el, mini, novas = []) {
+  el.innerHTML = DIMS.map((nome, d) => {
+    const cls = revelada(d) ? estDim(d) : '';
+    const nova = novas.includes(d) ? ' nova' : '';
+    const atraso = novas.length > 1 && d === novas[1] ? ' style="animation-delay:.45s"' : '';
+    if (mini) return `<div class="reg ${cls}${nova}" title="${nome}"></div>`;
+    return `<div class="reg ${cls}${nova}"${atraso}><span>${nome}</span>${revelada(d) ? `<b>${NOME_ESTADO[estDim(d)]}</b>` : ''}</div>`;
+  }).join('');
+}
+
+// medição anônima (Umami): nunca envia cidade nem texto digitado
+function mede(nome, dados){ try { if (window.umami) umami.track(nome, dados); } catch (e) {} }
+let resultado = {};
+function comecar(){ mede('mapa-inicio'); tela('t-contexto'); }
+function iniciaPerguntas(){
+  const funcao = ctx.funcao === null ? 'sem resposta' : ctx.funcao === '' ? 'outra função' : ctx.funcao.startsWith('médico') ? 'médico dono ou sócio' : 'gestor ou administrador';
+  mede('mapa-perfil', {funcao, equipe: ctx.equipe || 'sem resposta'});
+  i = 0; pts.length = 0; mostraPergunta();
+}
+function mostraPergunta(){
+  $('p-cont').textContent = `Pergunta ${i+1} de 12`;
+  $('p-dim').textContent = DIMS[Math.floor(i/2)];
+  $('p-barra').style.width = (i/12*100) + '%';
+  $('p-texto').textContent = PERGUNTAS[i];
+  $('p-resps').innerHTML = RESPOSTAS.map((r, v) => `<button class="resp" onclick="escolhe(this, ${v})">${r}</button>`).join('');
+  desenhaMapa($('mapa-mini'), true, i % 2 === 0 && i > 0 ? [i/2 - 1] : []);
+  tela('t-pergunta');
+}
+let travado = false;
+function escolhe(btn, v){
+  if (travado) return; travado = true;
+  btn.classList.add('escolhida');
+  setTimeout(() => { travado = false; responde(v); }, 280);
+}
+function responde(v){
+  pts[i] = v; i++;
+  if (i === 4 || i === 8) return pontoDoMapa(i === 4 ? 1 : 2);
+  if (i === 12) return final();
+  mostraPergunta();
+}
+function maisFragil(a, b){ return somaDim(b) < somaDim(a) ? b : a; }
+function pontoDoMapa(n){
+  const [a, b] = n === 1 ? [0,1] : [2,3];
+  $('pt-rotulo').textContent = `Ponto do mapa · ${n} de 3`;
+  $('pt-titulo').textContent = n === 1 ? `${DIMS[a]} e ${DIMS[b]} revelados. Um terço do mapa.` : `${DIMS[a]} e ${DIMS[b]} revelados. Dois terços do mapa.`;
+  desenhaMapa($('mapa-ponto'), false, [a,b]);
+  const f = maisFragil(a, b);
+  $('pt-leit-rot').textContent = `${DIMS[f]} · ${NOME_ESTADO[estDim(f)]}`;
+  $('pt-leit').textContent = LEITURAS[DIMS[f]][estDim(f)];
+  tela('t-ponto');
+}
+function continuar(){ mostraPergunta(); }
+function final(){
+  const f = maisFragil(4, 5);
+  $('f-leit-rot').textContent = `${DIMS[f]} · ${NOME_ESTADO[estDim(f)]}`;
+  $('f-leit').textContent = LEITURAS[DIMS[f]][estDim(f)];
+  const total = pts.reduce((s, v) => s + v, 0), nota = notaDe(total, 36), fx = estado(nota);
+  $('f-faixa').textContent = FAIXAS[fx].nome; $('f-faixa').className = 'faixa ' + fx;
+  $('f-faixa-leit').textContent = FAIXAS[fx].leit;
+  // nota sobe contando; marcador desliza; faixa acende no fim
+  $('f-nota').textContent = 0; $('f-marc').style.left = '0';
+  [...$('f-regua').querySelectorAll('div')].forEach(d => d.classList.remove('on'));
+  const t0 = performance.now(), dur = 1600;
+  const passo = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); $('f-nota').textContent = Math.round(nota * e); if (k < 1) requestAnimationFrame(passo); };
+  setTimeout(() => {
+    requestAnimationFrame(passo);
+    $('f-marc').style.left = `calc(${nota}% - 1px)`;
+    [...$('f-regua').querySelectorAll('div')].forEach((d, k) => d.classList.toggle('on', ['fragil','evolucao','madura'][k] === fx));
+  }, 350);
+  // retrato aproxima devagar quando aparece na tela
+  const ret = $('f-retrato'); ret.classList.remove('vivo');
+  new IntersectionObserver((ents, obs) => { if (ents[0].isIntersecting) { ret.classList.add('vivo'); obs.disconnect(); } }, {threshold: .4}).observe(ret);
+  desenhaMapa($('mapa-final'), false, [4,5]);
+  let forte = 0, fraca = 0;
+  for (let d = 1; d < 6; d++) { if (somaDim(d) > somaDim(forte)) forte = d; if (somaDim(d) < somaDim(fraca)) fraca = d; }
+  const pd = padraoDe(forte, fraca), P = PADROES[pd];
+  $('f-forte').textContent = pd === 7 ? 'Equilibrado' : DIMS[forte]; $('f-fragil').textContent = pd === 7 ? 'Equilibrado' : DIMS[fraca];
+  $('e-nome').textContent = P.nome; $('e-revela').textContent = P.revela; $('e-efeito').textContent = P.efeito;
+  $('e-pergunta').textContent = P.pergunta; $('e-risco').textContent = P.risco;
+  const regioes = pd === 7 ? 'Mapa equilibrado entre as seis regiões.' : `Mais forte em ${DIMS[forte]} e mais frágil em ${DIMS[fraca]}.`;
+  const msg = `Olá, Michele. Fiz o Mapa de Maturidade da Clínica: nota ${nota} de 100, faixa ${FAIXAS[fx].nome}. ${regioes}${pd === 7 ? '' : ` Leitura estratégica: ${P.nome}.`}${trechoClinica()} Gostaria de conversar sobre o resultado.`;
+  $('f-wa').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+  resultado = {nota, faixa: FAIXAS[fx].nome, padrao: P.nome};
+  mede('mapa-conclusao', resultado);
+  tela('t-final');
+}
+// qualificação: escolha única por grupo, tocar de novo desmarca
+const ctx = {funcao: null, equipe: null};
+document.querySelectorAll('.opcoes').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('.resp'); if (!b) return;
+  const ja = b.classList.contains('escolhida');
+  g.querySelectorAll('.resp').forEach(x => x.classList.remove('escolhida'));
+  if (!ja) b.classList.add('escolhida');
+  ctx[g.dataset.grupo] = ja ? null : b.dataset.v;
+}));
+function trechoClinica(){
+  const partes = [];
+  if (ctx.funcao) partes.push(`Sou ${ctx.funcao}.`);
+  const cidade = $('c-cidade').value.trim().replace(/\s+/g, ' ');
+  if (ctx.equipe && cidade) partes.push(`A clínica tem ${ctx.equipe} pessoas e fica em ${cidade}.`);
+  else if (ctx.equipe) partes.push(`A clínica tem ${ctx.equipe} pessoas.`);
+  else if (cidade) partes.push(`A clínica fica em ${cidade}.`);
+  return partes.length ? ' ' + partes.join(' ') : '';
+}
+$('f-wa').addEventListener('click', () => mede('mapa-whatsapp', resultado));
+desenhaMapa($('mapa-inicio'), false);
+</script>
+</body>
+</html>
