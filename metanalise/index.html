@@ -170,7 +170,7 @@ article{padding-top:24px;padding-bottom:72px}
     <div class="col">
       <h2>Quer receber as próximas <em>edições?</em></h2>
       <p class="exp">Uma edição por semana, no seu e-mail. A leitura continua livre aqui no site.</p>
-      <form method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSfdEvbQnPwKdUq2PTWZ5BlkiYHUeQqMGp6MHsPOJSDh_9Mo8w/formResponse" data-inscricao="sim" data-umami-event="metanalise-inscrever">
+      <form method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSfvWEfPQLr4dOHa6hhn9lFmbDzgq3VHlI-bANN_eA9oDJJ8SA/formResponse" data-inscricao="sim" data-umami-event="metanalise-inscrever">
         <label class="campo"><span>Nome</span><input type="text" name="FIRSTNAME" autocomplete="given-name" required></label>
         <label class="campo"><span>E-mail</span><input type="email" name="EMAIL" autocomplete="email" required></label>
         <label class="aceite"><input type="checkbox" name="OPT_IN" value="1" required><span>Aceito receber a Metanálise por e-mail. Posso cancelar quando quiser.</span></label>
@@ -194,9 +194,9 @@ document.querySelectorAll('form[data-inscricao]').forEach(function(f){
     var msg=f.querySelector('.msg'), btn=f.querySelector('button');
     if(f.email_address_check && f.email_address_check.value){return;}
     var d=new URLSearchParams();
-    d.append('entry.31464254',f.FIRSTNAME.value.trim());
-    d.append('entry.1796675919',f.EMAIL.value.trim());
-    d.append('entry.2117021285','Aceito receber a Metanálise por e-mail ('+new Date().toISOString().slice(0,10)+')');
+    d.append('entry.721578928',f.FIRSTNAME.value.trim());
+    d.append('entry.716649389',f.EMAIL.value.trim());
+    d.append('entry.1458195510','Aceito receber a Metanálise por e-mail ('+new Date().toISOString().slice(0,10)+')');
     btn.disabled=true; msg.textContent='Enviando…';
     fetch(f.action,{method:'POST',mode:'no-cors',body:d}).then(function(){
       f.reset(); msg.textContent='Pronto! Você vai receber a próxima edição no seu e-mail.';
